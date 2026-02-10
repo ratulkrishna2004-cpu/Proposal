@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Poppins', sans-serif; }
+        
+        /* 1. Background Image - Always Visible */
+        .bg-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('BG.jpg') no-repeat center center/cover;
+            z-index: -1;
+        }
+
+        /* 2. Intro Screen */
+        #intro-screen {
+            position: fixed; width: 100%; height: 100%; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100;
+        }
+        .floating { position: absolute; bottom: -50px; animation: fly 8s infinite linear; font-size: 35px; }
+        @keyframes fly { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-110vh); opacity: 0; } }
+
+        #countdown { font-size: 120px; color: #ff4d6d; display: none; font-family: 'Dancing Script'; z-index: 105; text-shadow: 2px 2px 10px white; }
+
+        /* 3. Main Stage */
+        #main-stage { display: none; width: 100%; height: 100%; position: relative; }
+
+        /* Bird Carrying Your Card */
+        #bird-container { position: absolute; left: -400px; top: 20%; display: flex; align-items: center; transition: 6s linear; z-index: 50; }
+        #bird { font-size: 70px; }
+        #bird-card-img { width: 150px; margin-left: -20px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2)); }
+
+        /* Full Card Reveal */
+        #full-card-reveal {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0);
+            width: 350px; z-index: 120; transition: 0.8s; filter: drop-shadow(0 0 30px rgba(255,255,255,0.8));
+        }
+
+        /* Earth & Cycling */
+        #earth-scene { position: absolute; bottom: -180px; left: 50%; transform: translateX(-50%); opacity: 0; transition: 2s; }
+        .earth { width: 420px; height: 420px; border-radius: 50%; animation: rotateEarth 18s linear infinite; object-fit: cover; }
+        @keyframes rotateEarth { 100% { transform: rotate(360deg); } }
+        .cyclist-gif { position: absolute; top: -150px; left: 50%; transform: translateX(-50%); width: 250px; z-index: 5; }
+
+        /* Story Text */
+        #story-text { position: absolute; top: 12%; width: 100%; text-align: center; font-size: 32px; color: #ff1493; font-weight: bold; text-shadow: 2px 2px 15px white; opacity: 0; transition: 1s; }
+
+        /* 4. Propose Scene */
+        #final-scene { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 200;
+        }
+        .propose-gif { width: 400px; margin-top: 20px; }
+        .final-msg { font-family: 'Dancing Script', cursive; font-size: 65px; color: #ff4d6d; text-shadow: 2px 2px 10px white; }
+
+        /* 5. Grand Finale */
+        #grand-finale {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 300;
+        }
+        .finale-text { font-family: 'Great Vibes', cursive; font-size: 90px; color: #ff1493; text-shadow: 3px 3px 20px white; animation: zoomIn 2.5s ease-out; }
+        @keyframes zoomIn { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container"></div>
+    <audio id="bg-music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <div id="intro-screen">
+        <button id="start-btn" style="padding:18px 45px; font-size:28px; border-radius:50px; border:none; background:#ff4d6d; color:white; cursor:pointer; font-family:'Dancing Script'; box-shadow: 0 5px 15px rgba(0,0,0,0.2);" onclick="startSequence()">Start Our Story ✨</button>
+        <div id="countdown">5</div>
+    </div>
+
+    <div id="main-stage">
+        <div id="bird-container">
+            <div id="bird">🕊️</div>
+            <img src="Birdcard.gif" id="bird-card-img">
+        </div>
+        
+        <img src="Birdcard.gif" id="full-card-reveal">
+        
+        <div id="story-text"></div>
+        
+        <div id="earth-scene">
+            <img src="cycle.gif" class="cyclist-gif">
+            <img src="earth.jpg" class="earth">
+        </div>
+    </div>
+
+    <div id="final-scene">
+        <div class="final-msg">I love you My Dear Love</div>
+        <img src="Propose.gif" class="propose-gif">
+    </div>
+
+    <div id="grand-finale">
+        <div class="finale-text">HAPPY Valentines DAY!!</div>
+    </div>
+
+    <script>
+        function createBalloons(target) {
+            for(let i=0; i<40; i++) {
+                let el = document.createElement('div');
+                el.className = 'floating';
+                el.innerHTML = i%2==0 ? '🎈' : '💖';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDelay = Math.random() * 5 + 's';
+                target.appendChild(el);
+            }
+        }
+        createBalloons(document.getElementById('intro-screen'));
+
+        function startSequence() {
+            document.getElementById('start-btn').style.display = 'none';
+            let countEl = document.getElementById('countdown');
+            countEl.style.display = 'block';
+            let time = 5;
+            let timer = setInterval(() => {
+                time--;
+                countEl.innerHTML = time;
+                if(time === 0) { clearInterval(timer); runProject(); }
+            }, 1000);
+        }
+
+        function runProject() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('main-stage').style.display = 'block';
+            document.getElementById('bg-music').play();
+
+            // Bird arrives
+            let bird = document.getElementById('bird-container');
+            bird.style.left = '40%';
+
+            setTimeout(() => {
+                // Show Card Reveal
+                document.getElementById('full-card-reveal').style.transform = 'translate(-50%, -50%) scale(1.5)';
+                setTimeout(() => {
+                    document.getElementById('full-card-reveal').style.transform = 'translate(-50%, -50%) scale(0)';
+                    bird.style.left = '120%';
+                    startEarthAndText();
+                }, 4000);
+            }, 6000);
+        }
+
+        function startEarthAndText() {
+            document.getElementById('earth-scene').style.opacity = '1';
+            const textDiv = document.getElementById('story-text');
+            const lines = [
+                "You are the best part of my life.",
+                "Thanks to God that he sent you for me.",
+                "Everyday with you is a blessing.",
+                "Thanks a lot for being a part of my life."
+            ];
+            
+            let i = 0;
+            let textInterval = setInterval(() => {
+                textDiv.style.opacity = '0';
+                setTimeout(() => {
+                    textDiv.innerHTML = lines[i];
+                    textDiv.style.opacity = '1';
+                    i++;
+                }, 500);
+
+                if(i >= lines.length) {
+                    clearInterval(textInterval);
+                    setTimeout(() => showProposeScene(), 5000);
+                }
+            }, 4500);
+        }
+
+        function showProposeScene() {
+            document.getElementById('main-stage').style.display = 'none';
+            document.getElementById('final-scene').style.display = 'flex';
+            setTimeout(() => showGrandFinale(), 10000);
+        }
+
+        function showGrandFinale() {
+            document.getElementById('final-scene').style.display = 'none';
+            const finale = document.getElementById('grand-finale');
+            finale.style.display = 'flex';
+            createBalloons(finale);
+        }
+    </script>
+</body>
+</html>
